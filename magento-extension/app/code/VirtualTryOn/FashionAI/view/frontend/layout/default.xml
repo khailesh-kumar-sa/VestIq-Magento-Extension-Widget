@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="VirtualTryOn_FashionAI::css/virtual-tryon-widget.css"/>
+    </head>
+    <body>
+        <referenceContainer name="before.body.end">
+            <block class="VirtualTryOn\FashionAI\Block\Widget\PersistentWidget"
+                   name="virtual_tryon.persistent.widget"
+                   template="VirtualTryOn_FashionAI::widget/persistent_widget.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

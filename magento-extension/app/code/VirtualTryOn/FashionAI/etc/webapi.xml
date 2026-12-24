@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/virtual-tryon/products/:productId/eligibility" method="GET">
+        <service class="VirtualTryOn\FashionAI\Api\EligibilityManagementInterface" method="getEligibility"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route url="/V1/virtual-tryon/customer-images" method="POST">
+        <service class="VirtualTryOn\FashionAI\Api\CustomerImageManagementInterface" method="uploadImages"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route url="/V1/virtual-tryon/recommendations" method="POST">
+        <service class="VirtualTryOn\FashionAI\Api\RecommendationManagementInterface" method="recommend"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route url="/V1/virtual-tryon/size/recommend" method="POST">
+        <service class="VirtualTryOn\FashionAI\Api\SizeRecommendationManagementInterface" method="recommendSize"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route url="/V1/virtual-tryon/tryon" method="POST">
+        <service class="VirtualTryOn\FashionAI\Api\TryonManagementInterface" method="startTryon"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route url="/V1/virtual-tryon/jobs/:jobId" method="GET">
+        <service class="VirtualTryOn\FashionAI\Api\TryonManagementInterface" method="getJobStatus"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route url="/V1/virtual-tryon/jobs/:jobId/result" method="GET">
+        <service class="VirtualTryOn\FashionAI\Api\TryonManagementInterface" method="getJobResult"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route url="/V1/virtual-tryon/catalogue-filters" method="GET">
+        <service class="VirtualTryOn\FashionAI\Api\CatalogueFilterManagementInterface" method="getFilters"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

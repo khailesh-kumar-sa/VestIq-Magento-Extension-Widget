@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="virtual_tryon" translate="label" sortOrder="450">
+            <label>Virtual Try-On</label>
+        </tab>
+        <section id="virtual_tryon" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Virtual Try-On</label>
+            <tab>virtual_tryon</tab>
+            <resource>VirtualTryOn_FashionAI::config</resource>
+
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Virtual Try-On</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Master switch to enable or disable the Virtual Try-On storefront widget and APIs.</comment>
+                </field>
+                <field id="max_image_size_mb" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Max Image Size (MB)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Maximum allowed upload size per photograph in megabytes.</comment>
+                </field>
+                <field id="allowed_formats" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Allowed Image Formats</label>
+                    <comment>Comma-separated list of allowed formats (e.g. jpg,jpeg,png,webp).</comment>
+                </field>
+                <field id="retention_hours" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Image Retention Period (Hours)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Temporary customer photographs and generated results are deleted after this duration.</comment>
+                </field>
+                <field id="require_explicit_consent" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Require Explicit Customer Consent</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Customer must accept the privacy notice before uploading photographs.</comment>
+                </field>
+            </group>
+
+            <group id="ai_service" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Python AI Service Connection</label>
+                <field id="base_url" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>AI Service Base URL</label>
+                    <validate>validate-url</validate>
+                    <comment>HTTPS URL of the Virtual Try-On FastAPI service (never exposed to the browser).</comment>
+                </field>
+                <field id="api_token" translate="label comment" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Service Authentication Token</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Shared secret bearer token for Magento-to-Python HTTPS authentication.</comment>
+                </field>
+                <field id="timeout_seconds" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Request Timeout (Seconds)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+                <field id="verify_ssl" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Verify SSL Certificate</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Keep enabled in staging and production.</comment>
+                </field>
+            </group>
+
+            <group id="processing" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Validation &amp; Processing Options</label>
+                <field id="enable_folded_detection" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Folded Garment Detection</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="enable_view_mismatch_detection" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Customer View Orientation Check</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="enable_size_fallback" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Size Chart Fallback Estimation</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Uses standard size estimation when a product lacks a custom size chart.</comment>
+                </field>
+            </group>
+
+            <group id="category_mapping" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Category Classification Mapping</label>
+                <field id="kids_category_ids" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Kids Wear Category IDs</label>
+                    <comment>Comma-separated Magento category IDs for Kids Wear (e.g. 15,16). Never modifies existing categories.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

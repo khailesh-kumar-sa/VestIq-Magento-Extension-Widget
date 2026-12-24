@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="virtual-try-on" sortOrder="45">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Virtual Try-On</label>
+        </settings>
+        <field name="vto_tryon_required" formElement="checkbox">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Enable Virtual Try-On for this product</label>
+                <notice translate="true">Check Yes to upload the 4 required views (Front View, Back View, Side View 1, Side View 2) and optional detail view (e.g., shirt collar / saree pallu). Only after all 4 required photos are uploaded and validated does the product become eligible for Virtual Try-On.</notice>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+            <switcherConfig>
+                <rules>
+                    <rule name="0">
+                        <value>0</value>
+                        <actions>
+                            <action name="0">
+                                <target>product_form.product_form.virtual-try-on.vto_classification</target>
+                                <callback>hide</callback>
+                            </action>
+                            <action name="1">
+                                <target>product_form.product_form.virtual-try-on.vto_garment_category</target>
+                                <callback>hide</callback>
+                            </action>
+                            <action name="2">
+                                <target>product_form.product_form.virtual-try-on.vto_view_front</target>
+                                <callback>hide</callback>
+                            </action>
+                            <action name="3">
+                                <target>product_form.product_form.virtual-try-on.vto_view_back</target>
+                                <callback>hide</callback>
+                            </action>
+                            <action name="4">
+                                <target>product_form.product_form.virtual-try-on.vto_view_side1</target>
+                                <callback>hide</callback>
+                            </action>
+                            <action name="5">
+                                <target>product_form.product_form.virtual-try-on.vto_view_side2</target>
+                                <callback>hide</callback>
+                            </action>
+                            <action name="6">
+                                <target>product_form.product_form.virtual-try-on.vto_view_other</target>
+                                <callback>hide</callback>
+                            </action>
+                            <action name="7">
+                                <target>product_form.product_form.virtual-try-on.vto_other_highlight_note</target>
+                                <callback>hide</callback>
+                            </action>
+                        </actions>
+                    </rule>
+                    <rule name="1">
+                        <value>1</value>
+                        <actions>
+                            <action name="0">
+                                <target>product_form.product_form.virtual-try-on.vto_classification</target>
+                                <callback>show</callback>
+                            </action>
+                            <action name="1">
+                                <target>product_form.product_form.virtual-try-on.vto_garment_category</target>
+                                <callback>show</callback>
+                            </action>
+                            <action name="2">
+                                <target>product_form.product_form.virtual-try-on.vto_view_front</target>
+                                <callback>show</callback>
+                            </action>
+                            <action name="3">
+                                <target>product_form.product_form.virtual-try-on.vto_view_back</target>
+                                <callback>show</callback>
+                            </action>
+                            <action name="4">
+                                <target>product_form.product_form.virtual-try-on.vto_view_side1</target>
+                                <callback>show</callback>
+                            </action>
+                            <action name="5">
+                                <target>product_form.product_form.virtual-try-on.vto_view_side2</target>
+                                <callback>show</callback>
+                            </action>
+                            <action name="6">
+                                <target>product_form.product_form.virtual-try-on.vto_view_other</target>
+                                <callback>show</callback>
+                            </action>
+                            <action name="7">
+                                <target>product_form.product_form.virtual-try-on.vto_other_highlight_note</target>
+                                <callback>show</callback>
+                            </action>
+                        </actions>
+                    </rule>
+                </rules>
+                <enabled>true</enabled>
+            </switcherConfig>
+        </field>
+    </fieldset>
+</form>

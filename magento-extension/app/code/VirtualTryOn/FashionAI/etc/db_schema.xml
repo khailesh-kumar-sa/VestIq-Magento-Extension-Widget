@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="VTO_PRODUCT_VIEWS" resource="default" engine="innodb"
+           comment="Virtual Try-On Product Multi-View Image References and Validation Status">
+        <column xsi:type="int" name="view_id" unsigned="true" nullable="false" identity="true" comment="View Record ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Magento Product ID"/>
+        <column xsi:type="varchar" name="sku" nullable="false" length="64" comment="Product SKU"/>
+        <column xsi:type="varchar" name="view_type" nullable="false" length="16" comment="FRONT, BACK, SIDE_1, SIDE_2"/>
+        <column xsi:type="varchar" name="image_path" nullable="false" length="255" comment="Stored Image Reference"/>
+        <column xsi:type="varchar" name="validation_status" nullable="false" length="32" default="PENDING" comment="VALID, INVALID, PENDING"/>
+        <column xsi:type="varchar" name="validation_error" nullable="true" length="255" comment="Validation Error Code or Message"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="view_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="VTO_PRODUCT_VIEWS_PRODUCT_ID_VIEW_TYPE">
+            <column name="product_id"/>
+            <column name="view_type"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="VTO_PRODUCT_VIEWS_PRODUCT_ID_CATALOG_PRODUCT_ENTITY_ENTITY_ID"
+                    table="VTO_PRODUCT_VIEWS" column="product_id"
+                    referenceTable="catalog_product_entity" referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="VTO_PRODUCT_VIEWS_SKU" indexType="btree">
+            <column name="sku"/>
+        </index>
+    </table>
+
+    <table name="VTO_TRYON_JOBS" resource="default" engine="innodb"
+           comment="Virtual Try-On Job Tracking">
+        <column xsi:type="varchar" name="job_id" nullable="false" length="64" comment="UUID Job ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Magento Product ID"/>
+        <column xsi:type="varchar" name="customer_session_token" nullable="false" length="128" comment="Scoped Session Token"/>
+        <column xsi:type="varchar" name="model_category" nullable="false" length="32" comment="MALE, FEMALE, KIDS"/>
+        <column xsi:type="varchar" name="selected_size" nullable="true" length="16" comment="Selected Garment Size"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="32" default="PENDING" comment="PENDING, PROCESSING, COMPLETED, FAILED"/>
+        <column xsi:type="varchar" name="error_code" nullable="true" length="64" comment="Error Code on Failure"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="expires_at" on_update="false" nullable="true" comment="Retention Expiry"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="job_id"/>
+        </constraint>
+        <index referenceId="VTO_TRYON_JOBS_SESSION" indexType="btree">
+            <column name="customer_session_token"/>
+        </index>
+    </table>
+</schema>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <virtual_tryon>
+            <general>
+                <enabled>1</enabled>
+                <retention_hours>24</retention_hours>
+                <max_image_size_mb>10</max_image_size_mb>
+                <allowed_formats>jpg,jpeg,png,webp</allowed_formats>
+                <require_explicit_consent>1</require_explicit_consent>
+            </general>
+            <ai_service>
+                <base_url>http://127.0.0.1:8443</base_url>
+                <api_token backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <timeout_seconds>60</timeout_seconds>
+                <verify_ssl>0</verify_ssl>
+            </ai_service>
+            <processing>
+                <enable_folded_detection>1</enable_folded_detection>
+                <enable_view_mismatch_detection>1</enable_view_mismatch_detection>
+                <enable_size_fallback>1</enable_size_fallback>
+            </processing>
+            <category_mapping>
+                <kids_category_ids></kids_category_ids>
+            </category_mapping>
+        </virtual_tryon>
+    </default>
+</config>

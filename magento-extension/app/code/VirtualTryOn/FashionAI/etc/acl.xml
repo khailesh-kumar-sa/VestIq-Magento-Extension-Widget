@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="VirtualTryOn_FashionAI::config" title="Virtual Try-On Configuration" sortOrder="90"/>
+                        </resource>
+                    </resource>
+                </resource>
+                <resource id="VirtualTryOn_FashionAI::tryon" title="Virtual Try-On Operations" sortOrder="100">
+                    <resource id="VirtualTryOn_FashionAI::product_manage" title="Manage Product Try-On Eligibility &amp; Views" sortOrder="10"/>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

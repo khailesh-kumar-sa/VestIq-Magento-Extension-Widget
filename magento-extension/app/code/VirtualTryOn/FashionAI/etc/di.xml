@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="VirtualTryOn\FashionAI\Api\Data\EligibilityResultInterface"
+                type="VirtualTryOn\FashionAI\Model\Data\EligibilityResult"/>
+    <preference for="VirtualTryOn\FashionAI\Api\Data\CustomerImageResultInterface"
+                type="VirtualTryOn\FashionAI\Model\Data\CustomerImageResult"/>
+    <preference for="VirtualTryOn\FashionAI\Api\Data\SizeRecommendationResultInterface"
+                type="VirtualTryOn\FashionAI\Model\Data\SizeRecommendationResult"/>
+    <preference for="VirtualTryOn\FashionAI\Api\Data\TryonJobInterface"
+                type="VirtualTryOn\FashionAI\Model\Data\TryonJob"/>
+    <preference for="VirtualTryOn\FashionAI\Api\Data\TryonResultInterface"
+                type="VirtualTryOn\FashionAI\Model\Data\TryonResult"/>
+
+    <preference for="VirtualTryOn\FashionAI\Api\EligibilityManagementInterface"
+                type="VirtualTryOn\FashionAI\Model\EligibilityManagement"/>
+    <preference for="VirtualTryOn\FashionAI\Api\CustomerImageManagementInterface"
+                type="VirtualTryOn\FashionAI\Model\CustomerImageManagement"/>
+    <preference for="VirtualTryOn\FashionAI\Api\RecommendationManagementInterface"
+                type="VirtualTryOn\FashionAI\Model\RecommendationManagement"/>
+    <preference for="VirtualTryOn\FashionAI\Api\SizeRecommendationManagementInterface"
+                type="VirtualTryOn\FashionAI\Model\SizeRecommendationManagement"/>
+    <preference for="VirtualTryOn\FashionAI\Api\TryonManagementInterface"
+                type="VirtualTryOn\FashionAI\Model\TryonManagement"/>
+    <preference for="VirtualTryOn\FashionAI\Api\CatalogueFilterManagementInterface"
+                type="VirtualTryOn\FashionAI\Model\CatalogueFilterManagement"/>
+
+    <type name="Magento\Catalog\Api\ProductRepositoryInterface">
+        <plugin name="VirtualTryOn_FashionAI_product_save_validation"
+                type="VirtualTryOn\FashionAI\Plugin\ProductSavePlugin"
+                sortOrder="20"/>
+    </type>
+</config>

@@ -1,0 +1,55 @@
+<?php
+/** @var \VirtualTryOn\FashionAI\Block\Widget\PersistentWidget $block */
+if (!$block->isModuleEnabled()) {
+    return;
+}
+?>
+<div id="virtual-tryon-persistent-root"
+     class="virtual-tryon-persistent-root"
+     data-mage-init='{"VirtualTryOn_FashionAI/js/virtual-tryon-persistent": <?= /* @noEscape */ $block->getConfigJson() ?>}'>
+    <button type="button"
+            id="vto-floating-launcher"
+            class="vto-floating-launcher"
+            aria-label="<?= $block->escapeHtmlAttr(__('Open Virtual Try-On')) ?>">
+        <span class="vto-btn-badge">AI</span>
+        <span><?= $block->escapeHtml(__('Virtual Try-On')) ?></span>
+    </button>
+
+    <div id="vto-global-drawer" class="vto-modal" aria-hidden="true" role="dialog" aria-labelledby="vto-global-title">
+        <div class="vto-modal-backdrop"></div>
+        <div class="vto-modal-dialog">
+            <header class="vto-modal-header">
+                <div>
+                    <h2 id="vto-global-title" class="vto-brand-title">Virtual Try-On</h2>
+                    <span class="vto-brand-tagline"><?= $block->escapeHtml(__('AI-Powered Storefront Styling & Try-On')) ?></span>
+                </div>
+                <button type="button" id="vto-global-close" class="vto-close-btn" aria-label="<?= $block->escapeHtmlAttr(__('Close')) ?>">&times;</button>
+            </header>
+            <div class="vto-modal-body">
+                <p class="vto-guide">
+                    <?= $block->escapeHtml(__('Filter products directly from the store catalogue and open any eligible product page to start Virtual Try-On.')) ?>
+                </p>
+                <div class="vto-actions-bar" style="margin-bottom: 14px;">
+                    <select id="vto-global-model" class="vto-input" style="max-width: 140px;">
+                        <option value="MALE"><?= $block->escapeHtml(__('Male')) ?></option>
+                        <option value="FEMALE"><?= $block->escapeHtml(__('Female')) ?></option>
+                        <option value="KIDS"><?= $block->escapeHtml(__('Kids')) ?></option>
+                    </select>
+                    <select id="vto-global-category" class="vto-input" style="max-width: 160px;">
+                        <option value=""><?= $block->escapeHtml(__('All Categories')) ?></option>
+                    </select>
+                    <select id="vto-global-color" class="vto-input" style="max-width: 150px;">
+                        <option value=""><?= $block->escapeHtml(__('All Colours')) ?></option>
+                    </select>
+                    <select id="vto-global-size" class="vto-input" style="max-width: 130px;">
+                        <option value=""><?= $block->escapeHtml(__('All Sizes')) ?></option>
+                    </select>
+                    <button type="button" id="vto-global-find-btn" class="vto-btn-primary">
+                        <?= $block->escapeHtml(__('Find Outfits')) ?>
+                    </button>
+                </div>
+                <div id="vto-global-recs" class="vto-recs-list"></div>
+            </div>
+        </div>
+    </div>
+</div>

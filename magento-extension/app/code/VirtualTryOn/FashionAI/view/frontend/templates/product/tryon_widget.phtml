@@ -1,0 +1,164 @@
+<?php
+/** @var \VirtualTryOn\FashionAI\Block\Product\TryonWidget $block */
+if (!$block->isModuleEnabled()) {
+    return;
+}
+$eligibility = $block->getEligibility();
+if (!$eligibility) {
+    return;
+}
+?>
+<div id="virtual-tryon-widget-root" class="virtual-tryon-widget-root" data-mage-init='{"VirtualTryOn_FashionAI/js/virtual-tryon-widget": <?= /* @noEscape */ $block->getWidgetConfigJson() ?>}'>
+    <?php if ($eligibility->getEligible()): ?>
+        <div class="vto-cta-wrap">
+            <button type="button" id="vto-open-btn" class="vto-btn-primary">
+                <span class="vto-btn-badge">AI</span>
+                <span><?= $block->escapeHtml(__('Virtual Try-On')) ?></span>
+            </button>
+            <p class="vto-cta-sub"><?= $block->escapeHtml(__('Intelligence Meets Style — Multi-View Virtual Try-On')) ?></p>
+        </div>
+
+        <div id="vto-modal" class="vto-modal" aria-hidden="true" role="dialog" aria-labelledby="vto-modal-title">
+            <div class="vto-modal-backdrop"></div>
+            <div class="vto-modal-dialog">
+                <header class="vto-modal-header">
+                    <div>
+                        <h2 id="vto-modal-title" class="vto-brand-title">Virtual Try-On</h2>
+                        <span class="vto-brand-tagline"><?= $block->escapeHtml(__('Intelligence Meets Style')) ?></span>
+                    </div>
+                    <button type="button" id="vto-close-btn" class="vto-close-btn" aria-label="<?= $block->escapeHtmlAttr(__('Close')) ?>">&times;</button>
+                </header>
+
+                <div class="vto-modal-body">
+                    <div class="vto-product-banner">
+                        <strong id="vto-product-name"></strong>
+                        <span id="vto-product-meta" class="vto-meta-pill"></span>
+                    </div>
+
+                    <div id="vto-error-box" class="vto-alert vto-alert-error" hidden></div>
+
+                    <!-- Step 1: Model Category & Privacy Consent -->
+                    <section class="vto-section">
+                        <h3>1. <?= $block->escapeHtml(__('Profile & Privacy Consent')) ?></h3>
+                        <div class="vto-field-row">
+                            <label for="vto-model-category"><?= $block->escapeHtml(__('Model Category')) ?></label>
+                            <select id="vto-model-category" class="vto-input">
+                                <option value="MALE"><?= $block->escapeHtml(__('Male')) ?></option>
+                                <option value="FEMALE"><?= $block->escapeHtml(__('Female')) ?></option>
+                                <option value="KIDS"><?= $block->escapeHtml(__('Kids')) ?></option>
+                            </select>
+                        </div>
+                        <label class="vto-consent-label">
+                            <input type="checkbox" id="vto-consent-checkbox"/>
+                            <span><?= $block->escapeHtml(__('I consent to temporary processing of my photographs for virtual try-on. Photos are never made public and are automatically deleted per retention policy.')) ?></span>
+                        </label>
+                    </section>
+
+                    <!-- Step 2: Four Customer Views -->
+                    <section class="vto-section">
+                        <h3>2. <?= $block->escapeHtml(__('Customer Photographs (All 4 Views Required)')) ?></h3>
+                        <p class="vto-guide"><?= $block->escapeHtml(__('Stand upright in good lighting with your full body or relevant area clearly visible. Upload matching angles for each slot.')) ?></p>
+                        <div class="vto-upload-grid">
+                            <?php
+                            $slots = [
+                                'FRONT' => __('Front View'),
+                                'BACK' => __('Back View'),
+                                'SIDE_1' => __('Side 1 View'),
+                                'SIDE_2' => __('Side 2 View'),
+                            ];
+                            foreach ($slots as $slotKey => $slotLabel): ?>
+                                <div class="vto-upload-card" data-view="<?= $block->escapeHtmlAttr($slotKey) ?>">
+                                    <span class="vto-slot-title"><?= $block->escapeHtml($slotLabel) ?></span>
+                                    <div class="vto-preview-box" id="vto-preview-<?= $block->escapeHtmlAttr($slotKey) ?>">
+                                        <span class="vto-placeholder"><?= $block->escapeHtml(__('No photo')) ?></span>
+                                    </div>
+                                    <input type="file"
+                                           class="vto-file-input"
+                                           id="vto-file-<?= $block->escapeHtmlAttr($slotKey) ?>"
+                                           data-view="<?= $block->escapeHtmlAttr($slotKey) ?>"
+                                           accept="image/jpeg,image/png,image/webp"/>
+                                    <label for="vto-file-<?= $block->escapeHtmlAttr($slotKey) ?>" class="vto-btn-secondary">
+                                        <?= $block->escapeHtml(__('Upload / Replace')) ?>
+                                    </label>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <button type="button" id="vto-validate-photos-btn" class="vto-btn-secondary">
+                            <?= $block->escapeHtml(__('Validate Photographs')) ?>
+                        </button>
+                        <span id="vto-photo-status" class="vto-inline-status"></span>
+                    </section>
+
+                    <!-- Step 3: Size Selection & Size Recommendation -->
+                    <section class="vto-section">
+                        <h3>3. <?= $block->escapeHtml(__('Size Selection & AI Size Recommendation')) ?></h3>
+                        <div class="vto-size-row">
+                            <div class="vto-field-row">
+                                <label for="vto-size-select"><?= $block->escapeHtml(__('Select Size')) ?></label>
+                                <select id="vto-size-select" class="vto-input"></select>
+                            </div>
+                            <div class="vto-measurements-grid">
+                                <input type="number" id="vto-chest" class="vto-input" placeholder="<?= $block->escapeHtmlAttr(__('Chest (cm)')) ?>" min="30" max="200"/>
+                                <input type="number" id="vto-waist" class="vto-input" placeholder="<?= $block->escapeHtmlAttr(__('Waist (cm)')) ?>" min="30" max="200"/>
+                                <input type="number" id="vto-height" class="vto-input" placeholder="<?= $block->escapeHtmlAttr(__('Height (cm)')) ?>" min="50" max="230"/>
+                                <input type="number" id="vto-weight" class="vto-input" placeholder="<?= $block->escapeHtmlAttr(__('Weight (kg)')) ?>" min="10" max="250"/>
+                            </div>
+                            <button type="button" id="vto-recommend-size-btn" class="vto-btn-secondary">
+                                <?= $block->escapeHtml(__('Recommend Size')) ?>
+                            </button>
+                            <div id="vto-size-result" class="vto-info-box" hidden></div>
+                        </div>
+                    </section>
+
+                    <!-- Step 4: Virtual Try-On Action & Progress -->
+                    <section class="vto-section">
+                        <div class="vto-actions-bar">
+                            <button type="button" id="vto-start-tryon-btn" class="vto-btn-primary">
+                                <?= $block->escapeHtml(__('Start Virtual Try-On')) ?>
+                            </button>
+                            <button type="button" id="vto-get-recs-btn" class="vto-btn-secondary">
+                                <?= $block->escapeHtml(__('Get Style Recommendations')) ?>
+                            </button>
+                        </div>
+
+                        <div id="vto-progress-wrap" class="vto-progress-wrap" hidden>
+                            <div class="vto-progress-bar">
+                                <div id="vto-progress-fill" class="vto-progress-fill" style="width: 0%"></div>
+                            </div>
+                            <p id="vto-progress-text" class="vto-progress-text"></p>
+                        </div>
+                    </section>
+
+                    <!-- Step 5: Comparison Result -->
+                    <section id="vto-result-section" class="vto-section" hidden>
+                        <h3><?= $block->escapeHtml(__('Virtual Try-On Comparison')) ?></h3>
+                        <p id="vto-limitation-note" class="vto-guide" hidden></p>
+                        <div class="vto-compare-grid">
+                            <div class="vto-compare-card">
+                                <h4><?= $block->escapeHtml(__('Original Photograph')) ?></h4>
+                                <img id="vto-original-img" alt="<?= $block->escapeHtmlAttr(__('Original')) ?>"/>
+                            </div>
+                            <div class="vto-compare-card">
+                                <h4><?= $block->escapeHtml(__('Virtual Try-On Result')) ?></h4>
+                                <img id="vto-generated-img" alt="<?= $block->escapeHtmlAttr(__('Generated Try-On')) ?>"/>
+                            </div>
+                        </div>
+                        <button type="button" id="vto-retry-btn" class="vto-btn-secondary">
+                            <?= $block->escapeHtml(__('Try Again')) ?>
+                        </button>
+                    </section>
+
+                    <!-- Recommendations Drawer -->
+                    <section id="vto-recs-section" class="vto-section" hidden>
+                        <h3><?= $block->escapeHtml(__('Recommended From Store Catalogue')) ?></h3>
+                        <div id="vto-recs-list" class="vto-recs-list"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    <?php elseif ($eligibility->getTryonEnabled()): ?>
+        <div class="vto-unavailable-note">
+            <?= $block->escapeHtml(__('Virtual try-on is currently unavailable for this product.')) ?>
+        </div>
+    <?php endif; ?>
+</div>

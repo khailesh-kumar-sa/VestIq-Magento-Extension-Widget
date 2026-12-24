@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="VirtualTryOn_FashionAI::css/virtual-tryon-widget.css"/>
+    </head>
+    <body>
+        <referenceContainer name="product.info.main">
+            <block class="VirtualTryOn\FashionAI\Block\Product\TryonWidget"
+                   name="virtual_tryon.product.tryon.widget"
+                   template="VirtualTryOn_FashionAI::product/tryon_widget.phtml"
+                   after="product.info.price"/>
+        </referenceContainer>
+    </body>
+</page>
